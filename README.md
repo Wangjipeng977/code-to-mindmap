@@ -5,67 +5,76 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0-blue)](SKILL.md)
 
-> user pastes source code and wants to convert it into a visual mindmap structure
+> Converts source code into visual mind maps, node graphs, and tree diagrams using Mermaid syntax
 
 ## What Problem This Solves
 
-Brief paragraph explaining the specific engineering problem this skill solves.
-When triggered: [trigger condition].
+Code structure is hard to grasp from raw text — class hierarchies, function relationships, and module dependencies are invisible in a flat file. This skill parses source code and produces a visual diagram that reveals the architecture at a glance.
+
+**When triggered:** Source code + visualization/mindmap/flowchart intent.
 
 ## Features
 
-- Feature 1
-- Feature 2
-- Feature 3
+- **Multi-language support** — parses Python, JavaScript/TypeScript, Go, and general class/function structures
+- **Hierarchical visualization** — shows modules → classes → methods → nested logic as a tree
+- **Smart diagram selection** — mindmap for class-heavy files, graph for import dependencies, tree for directory structure
+- **External library distinction** — marks imported stdlib/packages differently from project-internal calls
 
 ## Quick Start
 
-### Installation
-
 ```bash
 # Via ClawHub
-clawhub install Code To Mindmap
+clawhub install code-to-mindmap
 
 # Or manually
-cp -r Code To Mindmap ~/.openclaw/skills/
+cp -r code-to-mindmap ~/.openclaw/skills/
 ```
 
 ### Usage
 
-```bash
-# Mode 1
-clawhub run Code To Mindmap --mode read
-
-# Mode 2
-clawhub run Code To Mindmap --mode write --input ./data.json
 ```
+/code-to-mindmap
+```
+
+Paste source code and ask to visualize it as a mind map.
+
+```
+/code-to-mindmap/hierarchy
+```
+
+Shows project file/folder tree without analyzing imports.
+
+## Modes
+
+| Mode | Description |
+|------|-------------|
+| `/code-to-mindmap` | Parses code, outputs Mermaid mindmap or graph |
+| `/code-to-mindmap/hierarchy` | Shows file/folder structure only, no import analysis |
+
+## Examples
+
+| Scenario | Diagram |
+|----------|---------|
+| Single Python class | Center = class name, methods as child nodes |
+| Multi-file project | Multiple sub-diagrams per module, import edges |
+| Anonymous/lambda functions | Listed as "anonymous / lambda" node |
+| 20+ node codebase | Split into sub-diagrams, top-level summary first |
 
 ## Directory Structure
 
 ```
-Code To Mindmap/
-├── SKILL.md          # Entry point
-├── LICENSE           # MIT
-├── README.md         # This file
-├── README_zh.md      # Chinese version
-├── CONTRIBUTING.md    # Contribution guide
+code-to-mindmap/
+├── SKILL.md
+├── LICENSE
+├── README.md
+├── README_zh.md
+├── CONTRIBUTING.md
 ├── .gitignore
-├── references/       # Templates and schemas
-│   └── ...
-└── scripts/          # Helper scripts (if any)
-    └── ...
+├── references/       # Mermaid syntax guide, parsing patterns
+├── scripts/          # render.py — Mermaid to PNG/SVG
+└── tests/
 ```
-
-## Configuration
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `API_KEY` | Yes | API key for the service |
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
-
----
-
-Powered by [MiniMax](https://minimax.io).
+MIT License — see [LICENSE](LICENSE).
